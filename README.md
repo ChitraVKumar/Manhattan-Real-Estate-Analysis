@@ -1,190 +1,67 @@
-# 🏢 Manhattan Real Estate Analysis
-*Advanced Data Science & Machine Learning Portfolio Project*
+# Manhattan Real Estate Analysis
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=for-the-badge&logo=python&logoColor=white)
+**What drives the price of a home in Manhattan, and how well can public records predict it?**
 
-## 📊 Project Overview
+This project takes a year of property sales published by New York City, works out which of the
+27,395 records are real home sales, and uses them to explain and predict prices.
 
-Comprehensive analysis of Manhattan real estate data using advanced statistical methods, machine learning algorithms, and data visualization techniques. This project demonstrates end-to-end data science capabilities from data cleaning to predictive modeling and clustering analysis.
+**[Read the full report](REPORT.md)** · [Open the notebook](Manhattan%20Real%20Estate%20Analysis.ipynb) · [See the code](src/manhattan_analysis.py)
 
-**🎯 Objective**: Predict property sale prices and identify market segments in Manhattan real estate using machine learning and statistical analysis.
+![Median home price by neighborhood](visualizations/neighborhood_prices.png)
 
-## 🔧 Technologies & Libraries Used
+## Key results
 
-```python
-# Core Libraries
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
+| | |
+|---|---|
+| **28% of records had no real price** | 7,593 rows list a $0 sale. Counting them as prices would pull the median sale price down from $780,000 to $450,000. |
+| **14,756 clean home sales** | Worth $22.0 billion in total, with a median price of $845,000. |
+| **Location sets the price** | The median home in SoHo ($2.5M) costs almost nine times as much as in Inwood ($289K). |
+| **30% typical prediction error** | On 4,775 later sales the model had never seen, against 41% for simply using the neighborhood's median price. |
+| **The building matters most** | Earlier sales in the same building are the model's strongest input by far. |
 
-# Machine Learning
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
-from sklearn.cluster import KMeans
-from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.preprocessing import StandardScaler, LabelEncoder
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
-```
+## How it works
 
-## 📈 Key Features & Methodology
+1. **Clean.** Turns placeholder zeros into missing values, removes duplicates and keeps only single homes sold at a market price.
+2. **Explore.** Compares prices by neighborhood, home type and month.
+3. **Create features.** Reads the floor from apartment numbers (`12C` is floor 12), calculates building age and learns from earlier sales in the same building.
+4. **Predict.** Compares a simple baseline, linear regression and random forests. Models train on sales before May 2013 and are tested on the months after.
+5. **Segment.** Groups neighborhoods with K-means and checks whether the groups improve predictions.
 
-### 🔍 1. Data Preprocessing & Cleaning
-- **Missing Value Treatment**: Implemented comprehensive imputation strategies
-- **Data Type Conversion**: Standardized formats for numerical and categorical variables
-- **Outlier Detection**: Applied statistical methods to identify extreme values
-- **Feature Engineering**: Created new variables like property age from existing data
+![Model comparison](visualizations/model_comparison.png)
 
-```python
-# Feature Engineering Example
-df['YEARS_OLD'] = (df['SALE DATE'].dt.year - df['YEAR BUILT'])
+## Run it
 
-# Missing Value Imputation
-df['SALE PRICE'] = df['SALE PRICE'].apply(lambda x: 1 if x == 0 else x)
-df['TOTAL UNITS'] = df['TOTAL UNITS'].fillna(df['TOTAL UNITS'].median())
-```
+You need Python 3.11 or newer. The data is included, and the analysis takes under a minute.
 
-### 📊 2. Exploratory Data Analysis (EDA)
-- **Statistical Summary**: Comprehensive descriptive statistics
-- **Correlation Analysis**: Identified relationships between variables
-- **Distribution Analysis**: Created histograms, box plots, and violin plots
-- **Geographic Analysis**: Analyzed price trends by neighborhood
-
-### 🤖 3. Machine Learning Models
-
-#### Linear Regression Model
-```python
-# Basic Linear Regression Implementation
-regressor1 = LinearRegression()
-regressor1.fit(X_train, y_train)
-y_pred = regressor1.predict(X_test)
-```
-
-#### Random Forest Regression
-```python
-# Advanced Random Forest Model
-rf_regressor = RandomForestRegressor(n_estimators=100, random_state=42)
-rf_regressor.fit(X_train, y_train)
-y_pred = rf_regressor.predict(X_test)
-```
-
-#### Model Evaluation Metrics
-- **Mean Squared Error (MSE)**
-- **Mean Absolute Error (MAE)**
-- **R-squared Score**
-- **Cross-validation Analysis**
-
-### 🎯 4. Clustering Analysis
-- **K-Means Clustering**: Segmented properties into distinct market categories
-- **Local Regressors**: Built specialized models for each cluster
-- **Cluster Validation**: Analyzed cluster quality and business relevance
-
-```python
-# K-Means Implementation
-kmeans = KMeans(n_clusters=4, random_state=0).fit(X)
-# Building local regressors for each cluster
-for label in range(kmeans.n_clusters):
-    X_cluster = X[kmeans.labels_ == label]
-    y_cluster = y[kmeans.labels_ == label]
-    model = LinearRegression()
-    model.fit(X_cluster, y_cluster)
-```
-
-## 📊 Key Results & Insights
-
-| Metric | Value | Description |
-|--------|-------|-------------|
-| **Models Developed** | 5+ | Linear Regression, Random Forest, Clustering Models |
-| **Features Analyzed** | 15+ | Comprehensive feature engineering and selection |
-| **Market Segments** | 4 | Distinct property clusters identified |
-| **Visualizations** | 20+ | Statistical plots and interactive charts |
-
-### 🏆 Business Impact
-- **Price Prediction**: Developed accurate models for property valuation
-- **Market Segmentation**: Identified distinct investment opportunities
-- **Feature Importance**: Determined key price-driving factors
-- **Data Quality**: Established robust data cleaning framework
-
-
-## 🚀 How to Run This Project
-
-### Prerequisites
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
-
-### Running the Analysis
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/Manhattan-Real-Estate-Analysis.git
-
-# Navigate to project directory
+git clone https://github.com/ChitraVKumar/Manhattan-Real-Estate-Analysis.git
 cd Manhattan-Real-Estate-Analysis
+pip install -r requirements.txt
 
-# Run the analysis
-python src/manhattan_analysis.py
+python src/manhattan_analysis.py   # rebuilds every chart and reports/metrics.json
+python -m pytest                   # checks the cleaning rules
 ```
 
-## 📊 Sample Visualizations
+## What is in the repository
 
-### Neighborhood Price Analysis
-![Neighborhood Analysis](visualizations/neighborhood_analysis.png)
-*Comprehensive analysis of median sale prices and transaction volumes across Manhattan neighborhoods*
+| Path | Contents |
+|---|---|
+| `REPORT.md` | Findings, method and limits |
+| `Manhattan Real Estate Analysis.ipynb` | The analysis step by step, with outputs |
+| `src/manhattan_analysis.py` | Cleaning, models and charts |
+| `tests/` | Tests for the cleaning rules and model inputs |
+| `data/` | The city's sales file and [where it came from](data/README.md) |
+| `reports/metrics.json` | Every figure quoted here, written by the script |
+| `visualizations/` | Charts, written by the script |
 
-### Feature Correlation Matrix
-![Correlation Matrix](visualizations/correlation_matrix.png)
-*Statistical correlation analysis revealing key relationships between property features and sale prices*
+## Skills shown
 
-### Property Type Distribution & Performance
-![Property Analysis](visualizations/property_analysis.png)
-*Market composition analysis with pricing performance by property category*
+- **Data analysis:** auditing a messy public dataset, testing assumptions, explaining results
+- **Python:** pandas, NumPy, scikit-learn pipelines, Matplotlib, pytest
+- **Machine learning:** feature engineering, time-based testing, cross-validation, K-means
 
-### Time Series Market Trends
-![Time Series](visualizations/time_series.png)
-*Monthly price trends and transaction volume analysis over time*
+## Data
 
-### Machine Learning Market Segmentation
-![Clustering Analysis](visualizations/clustering_analysis.png)
-*K-means clustering results identifying distinct market segments*
-
-### ML Model Performance Analysis
-![ML Performance](visualizations/ml_performance.png)
-*Random Forest regression model evaluation with feature importance analysis*
-
-### Executive Summary Dashboard
-![Executive Dashboard](visualizations/executive_summary.png)
-*High-level business intelligence dashboard with key metrics and trends*
-
-## 🔍 Technical Skills Demonstrated
-
-| Category | Skills |
-|----------|--------|
-| **Programming** | Python, Pandas, NumPy, Scikit-learn |
-| **Statistical Analysis** | Descriptive Statistics, Correlation Analysis, Hypothesis Testing |
-| **Machine Learning** | Supervised Learning, Unsupervised Learning, Model Validation |
-| **Data Visualization** | Matplotlib, Seaborn, Statistical Plots |
-| **Data Engineering** | Data Cleaning, Feature Engineering, Missing Value Imputation |
-
-## 📋 Future Improvements
-
-- [ ] **Deep Learning Models**: Implement neural networks for price prediction
-- [ ] **Time Series Analysis**: Analyze price trends over time
-- [ ] **Interactive Dashboard**: Create web-based visualization dashboard
-- [ ] **External Data Integration**: Include economic indicators and demographic data
-- [ ] **Real-time Predictions**: Deploy model as web API
-
-
-
-
-## 🙏 Acknowledgments
-
-- Dataset source: NYC Department of Finance
-- Inspiration from real-world real estate analytics challenges
-- Thanks to the open-source data science community
-
----
-
-⭐ **If you found this project helpful, please give it a star!** ⭐
+NYC Department of Finance rolling sales, August 2012 to August 2013. An earlier version of this
+page showed charts drawn from generated sample data. They have been removed, and every chart and
+figure here now comes from the city's records.
