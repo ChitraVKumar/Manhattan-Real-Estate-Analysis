@@ -119,7 +119,7 @@ much either. Fitting a separate linear model to each segment moved the typical e
 | Check the cleaning rules | pytest |
 
 One script, [`src/manhattan_analysis.py`](src/manhattan_analysis.py), produces every chart in this
-report and writes the figures to [`reports/metrics.json`](reports/metrics.json). The
+report and writes the main figures to [`reports/metrics.json`](reports/metrics.json). The
 [notebook](Manhattan%20Real%20Estate%20Analysis.ipynb) shows the same work step by step.
 
 **Data source:** [NYC Department of Finance, Rolling Sales](https://www.nyc.gov/site/finance/property/property-rolling-sales-data.page).

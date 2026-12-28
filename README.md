@@ -31,7 +31,7 @@ This project takes a year of property sales published by New York City, works ou
 
 ## Run it
 
-You need Python 3.11 or newer. The data is included, and the analysis takes under a minute.
+You need Python 3.12 or newer. The data is included, and the analysis takes under a minute.
 
 ```bash
 git clone https://github.com/ChitraVKumar/Manhattan-Real-Estate-Analysis.git
@@ -51,7 +51,7 @@ python -m pytest                   # checks the cleaning rules
 | `src/manhattan_analysis.py` | Cleaning, models and charts |
 | `tests/` | Tests for the cleaning rules and model inputs |
 | `data/` | The city's sales file and [where it came from](data/README.md) |
-| `reports/metrics.json` | Every figure quoted here, written by the script |
+| `reports/metrics.json` | Model and market figures, written by the script |
 | `visualizations/` | Charts, written by the script |
 
 ## Skills shown
