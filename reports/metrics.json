@@ -1,0 +1,422 @@
+{
+  "raw_rows": 27395,
+  "zero_price_rows": 7593,
+  "zero_year_rows": 6441,
+  "duplicate_rows": 1604,
+  "steps": {
+    "Records in the city file": 27395,
+    "Exact duplicates removed": 25791,
+    "Has a sale price above $0": 18929,
+    "Is a home in a named neighborhood": 15240,
+    "Sold for $100,000 or more": 14986,
+    "Not part of a multi-unit deal": 14756
+  },
+  "homes": 14756,
+  "homes_without_floor_area_pct": 98.0,
+  "total_value_usd": 21996335030,
+  "median_price_usd": 845000.0,
+  "home_types": {
+    "Co-op": {
+      "size": 7449,
+      "median": 649000.0
+    },
+    "Condo": {
+      "size": 6040,
+      "median": 1175000.0
+    },
+    "Condop": {
+      "size": 979,
+      "median": 645000.0
+    },
+    "House": {
+      "size": 288,
+      "median": 3562500.0
+    }
+  },
+  "neighborhoods": {
+    "SOHO": {
+      "size": 206,
+      "median": 2500000.0
+    },
+    "LITTLE ITALY": {
+      "size": 34,
+      "median": 2159609.0
+    },
+    "TRIBECA": {
+      "size": 480,
+      "median": 2106434.0
+    },
+    "CIVIC CENTER": {
+      "size": 170,
+      "median": 1869290.0
+    },
+    "FASHION": {
+      "size": 110,
+      "median": 1565000.0
+    },
+    "UPPER EAST SIDE (96-110)": {
+      "size": 117,
+      "median": 1538915.0
+    },
+    "FLATIRON": {
+      "size": 295,
+      "median": 1194000.0
+    },
+    "GREENWICH VILLAGE-WEST": {
+      "size": 503,
+      "median": 1075000.0
+    },
+    "CHINATOWN": {
+      "size": 45,
+      "median": 1010000.0
+    },
+    "UPPER WEST SIDE (59-79)": {
+      "size": 1368,
+      "median": 995250.0
+    },
+    "SOUTHBRIDGE": {
+      "size": 36,
+      "median": 982499.5
+    },
+    "CHELSEA": {
+      "size": 726,
+      "median": 978760.0
+    },
+    "UPPER EAST SIDE (59-79)": {
+      "size": 1817,
+      "median": 975000.0
+    },
+    "GREENWICH VILLAGE-CENTRAL": {
+      "size": 585,
+      "median": 955000.0
+    },
+    "MIDTOWN WEST": {
+      "size": 711,
+      "median": 955000.0
+    },
+    "UPPER WEST SIDE (79-96)": {
+      "size": 786,
+      "median": 932500.0
+    },
+    "MIDTOWN CBD": {
+      "size": 143,
+      "median": 870000.0
+    },
+    "UPPER EAST SIDE (79-96)": {
+      "size": 1510,
+      "median": 855000.0
+    },
+    "FINANCIAL": {
+      "size": 381,
+      "median": 850000.0
+    },
+    "UPPER WEST SIDE (96-116)": {
+      "size": 390,
+      "median": 842000.0
+    },
+    "CLINTON": {
+      "size": 231,
+      "median": 780000.0
+    },
+    "KIPS BAY": {
+      "size": 224,
+      "median": 740000.0
+    },
+    "EAST VILLAGE": {
+      "size": 122,
+      "median": 687500.0
+    },
+    "MANHATTAN VALLEY": {
+      "size": 186,
+      "median": 680000.0
+    },
+    "MIDTOWN EAST": {
+      "size": 1054,
+      "median": 677500.0
+    },
+    "MURRAY HILL": {
+      "size": 579,
+      "median": 648000.0
+    },
+    "GRAMERCY": {
+      "size": 419,
+      "median": 625000.0
+    },
+    "ALPHABET CITY": {
+      "size": 85,
+      "median": 599000.0
+    },
+    "HARLEM-CENTRAL": {
+      "size": 426,
+      "median": 586870.5
+    },
+    "HARLEM-EAST": {
+      "size": 141,
+      "median": 535809.0
+    },
+    "LOWER EAST SIDE": {
+      "size": 303,
+      "median": 518000.0
+    },
+    "WASHINGTON HEIGHTS LOWER": {
+      "size": 76,
+      "median": 442500.0
+    },
+    "HARLEM-UPPER": {
+      "size": 73,
+      "median": 430000.0
+    },
+    "MORNINGSIDE HEIGHTS": {
+      "size": 68,
+      "median": 406250.0
+    },
+    "WASHINGTON HEIGHTS UPPER": {
+      "size": 241,
+      "median": 349000.0
+    },
+    "INWOOD": {
+      "size": 87,
+      "median": 289000.0
+    }
+  },
+  "months": {
+    "2012-08": {
+      "size": 1394,
+      "median": 830000.0
+    },
+    "2012-09": {
+      "size": 953,
+      "median": 815000.0
+    },
+    "2012-10": {
+      "size": 1062,
+      "median": 835000.0
+    },
+    "2012-11": {
+      "size": 1017,
+      "median": 810000.0
+    },
+    "2012-12": {
+      "size": 1618,
+      "median": 910000.0
+    },
+    "2013-01": {
+      "size": 901,
+      "median": 754000.0
+    },
+    "2013-02": {
+      "size": 862,
+      "median": 785000.0
+    },
+    "2013-03": {
+      "size": 982,
+      "median": 872500.0
+    },
+    "2013-04": {
+      "size": 1192,
+      "median": 894567.0
+    },
+    "2013-05": {
+      "size": 1397,
+      "median": 850000.0
+    },
+    "2013-06": {
+      "size": 1468,
+      "median": 871605.0
+    },
+    "2013-07": {
+      "size": 1498,
+      "median": 875000.0
+    },
+    "2013-08": {
+      "size": 412,
+      "median": 760000.0
+    }
+  },
+  "models": {
+    "Neighborhood median (baseline)": {
+      "test": {
+        "sales": 4775,
+        "median_error_pct": 41.2,
+        "within_20_pct": 25.9,
+        "mean_abs_error_usd": 818220,
+        "r2_log": 0.244,
+        "r2_usd": 0.086
+      }
+    },
+    "Linear regression": {
+      "cv": {
+        "sales": 9981,
+        "median_error_pct": 44.0,
+        "within_20_pct": 23.5,
+        "mean_abs_error_usd": 834563,
+        "r2_log": 0.326,
+        "r2_usd": 0.17
+      },
+      "test": {
+        "sales": 4775,
+        "median_error_pct": 43.2,
+        "within_20_pct": 24.3,
+        "mean_abs_error_usd": 817220,
+        "r2_log": 0.279,
+        "r2_usd": 0.132
+      }
+    },
+    "Random forest": {
+      "cv": {
+        "sales": 9981,
+        "median_error_pct": 35.6,
+        "within_20_pct": 28.8,
+        "mean_abs_error_usd": 723096,
+        "r2_log": 0.505,
+        "r2_usd": 0.278
+      },
+      "test": {
+        "sales": 4775,
+        "median_error_pct": 33.7,
+        "within_20_pct": 31.3,
+        "mean_abs_error_usd": 703393,
+        "r2_log": 0.481,
+        "r2_usd": 0.255
+      }
+    },
+    "Random forest + building history": {
+      "cv": {
+        "sales": 9981,
+        "median_error_pct": 32.3,
+        "within_20_pct": 32.5,
+        "mean_abs_error_usd": 674650,
+        "r2_log": 0.561,
+        "r2_usd": 0.336
+      },
+      "test": {
+        "sales": 4775,
+        "median_error_pct": 30.3,
+        "within_20_pct": 34.3,
+        "mean_abs_error_usd": 651410,
+        "r2_log": 0.549,
+        "r2_usd": 0.357
+      }
+    }
+  },
+  "best_model": "Random forest + building history",
+  "train_sales": 9981,
+  "test_sales": 4775,
+  "best_model_detail": {
+    "building_seen_before": {
+      "sales": 3642,
+      "median_error_pct": 28.0,
+      "within_20_pct": 36.8,
+      "mean_abs_error_usd": 571290,
+      "r2_log": 0.575,
+      "r2_usd": 0.383
+    },
+    "new_building": {
+      "sales": 1133,
+      "median_error_pct": 39.8,
+      "within_20_pct": 26.3,
+      "mean_abs_error_usd": 908952,
+      "r2_log": 0.496,
+      "r2_usd": 0.307
+    }
+  },
+  "importance": {
+    "building": 0.4289,
+    "neighborhood": 0.1036,
+    "block": 0.0887,
+    "home_type": 0.0689,
+    "floor": 0.0527,
+    "age_at_sale": 0.0398,
+    "gross_square_feet": 0.0095,
+    "land_square_feet": 0.0067,
+    "penthouse": 0.0049,
+    "sale_month": 0.0
+  },
+  "local_models": {
+    "single_model": {
+      "sales": 4741,
+      "median_error_pct": 43.4,
+      "within_20_pct": 24.3,
+      "mean_abs_error_usd": 819021,
+      "r2_log": 0.277,
+      "r2_usd": 0.132
+    },
+    "model_per_segment": {
+      "sales": 4741,
+      "median_error_pct": 43.0,
+      "within_20_pct": 24.4,
+      "mean_abs_error_usd": 813725,
+      "r2_log": 0.299,
+      "r2_usd": 0.083
+    }
+  },
+  "silhouette_by_k": {
+    "2": 0.328,
+    "3": 0.324,
+    "4": 0.308,
+    "5": 0.329,
+    "6": 0.331
+  },
+  "segments": {
+    "1": {
+      "neighborhoods": [
+        "SOHO",
+        "LITTLE ITALY",
+        "UPPER EAST SIDE (96-110)",
+        "FLATIRON",
+        "GREENWICH VILLAGE-WEST",
+        "UPPER WEST SIDE (59-79)",
+        "SOUTHBRIDGE",
+        "CHELSEA",
+        "UPPER EAST SIDE (59-79)",
+        "GREENWICH VILLAGE-CENTRAL",
+        "UPPER WEST SIDE (79-96)",
+        "MIDTOWN CBD",
+        "UPPER WEST SIDE (96-116)",
+        "EAST VILLAGE",
+        "HARLEM-UPPER"
+      ],
+      "sales": 7201,
+      "median_price": 978760.0,
+      "median_coop_share": 0.42,
+      "median_year_built": 1930.0
+    },
+    "2": {
+      "neighborhoods": [
+        "TRIBECA",
+        "CIVIC CENTER",
+        "FASHION",
+        "CHINATOWN",
+        "MIDTOWN WEST",
+        "FINANCIAL",
+        "CLINTON",
+        "KIPS BAY",
+        "MANHATTAN VALLEY",
+        "HARLEM-CENTRAL",
+        "HARLEM-EAST"
+      ],
+      "sales": 3105,
+      "median_price": 850000.0,
+      "median_coop_share": 0.14,
+      "median_year_built": 1988.0
+    },
+    "3": {
+      "neighborhoods": [
+        "UPPER EAST SIDE (79-96)",
+        "MIDTOWN EAST",
+        "MURRAY HILL",
+        "GRAMERCY",
+        "ALPHABET CITY",
+        "LOWER EAST SIDE",
+        "WASHINGTON HEIGHTS LOWER",
+        "MORNINGSIDE HEIGHTS",
+        "WASHINGTON HEIGHTS UPPER",
+        "INWOOD"
+      ],
+      "sales": 4422,
+      "median_price": 558500.0,
+      "median_coop_share": 0.71,
+      "median_year_built": 1947.0
+    }
+  }
+}
